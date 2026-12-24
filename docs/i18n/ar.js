@@ -37,7 +37,7 @@ i18n.add('ar', {
   "Five-track mixer": "مازج بخمسة مسارات",
   "Translated captions": "ترجمة على الشاشة",
   "Voice commands": "الأوامر الصوتية",
-  "Your friends don't need to hear your fan, your keyboard or your empty room. Just you.": "لا يحتاج أصدقاؤك إلى سماع مروحتك أو لوحة مفاتيحك أو غرفتك الفارغة. أنت فقط.",
+  "Your friends don't need to hear your fan, your keyboard or your empty room. Just you.": "لا يحتاج أصدقاؤك إلى سماع مروحتك أو لوحة مفاتيحك أو غرفتك الفارغة. يكفي أن يسمعوك أنت.",
   "Before and after": "قبل وبعد",
   "Hear the difference": "اسمع الفرق",
   "Drag the handle. On the left, a mic with hiss, fan hum and keyboard clicks. On the right, the same voice after Clarus.": "اسحب المقبض. على اليسار ميكروفون فيه هسيس وطنين مروحة ونقرات لوحة مفاتيح. وعلى اليمين الصوت نفسه بعد Clarus.",

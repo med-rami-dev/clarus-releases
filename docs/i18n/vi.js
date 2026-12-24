@@ -37,7 +37,7 @@ i18n.add('vi', {
   "Five-track mixer": "Bộ trộn năm rãnh",
   "Translated captions": "Phụ đề dịch",
   "Voice commands": "Lệnh thoại",
-  "Your friends don't need to hear your fan, your keyboard or your empty room. Just you.": "Bạn bè không cần nghe tiếng quạt, bàn phím hay căn phòng trống. Chỉ cần bạn.",
+  "Your friends don't need to hear your fan, your keyboard or your empty room. Just you.": "Bạn bè không cần nghe tiếng quạt, bàn phím hay căn phòng trống. Chỉ cần nghe bạn.",
   "Before and after": "Trước và sau",
   "Hear the difference": "Nghe sự khác biệt",
   "Drag the handle. On the left, a mic with hiss, fan hum and keyboard clicks. On the right, the same voice after Clarus.": "Kéo tay nắm. Bên trái là mic có tiếng xì, tiếng quạt ù và tiếng gõ phím. Bên phải là cùng giọng đó sau khi qua Clarus.",

@@ -26,6 +26,7 @@
   const STORE = 'clarus-lang';
   const ATTRS = ['title', 'aria-label', 'placeholder', 'alt', 'label', 'content'];
   const BASE = document.currentScript.dataset.languages || 'i18n/';
+  const VERSION = (document.currentScript.src.match(/\?v=\w+$/) || [''])[0];   // the website's ?v=2, so browsers fetch new files
   const html = document.documentElement;
 
   const known = (code) => Object.prototype.hasOwnProperty.call(LANGS, code);
@@ -285,7 +286,7 @@
     if (code === 'en' || dicts[code]) return Promise.resolve();
     return new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = `${BASE}${code}.js`;
+      s.src = `${BASE}${code}.js${VERSION}`;
       s.onload = s.onerror = () => resolve();
       document.head.append(s);
     });

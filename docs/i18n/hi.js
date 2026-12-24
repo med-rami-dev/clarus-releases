@@ -37,7 +37,7 @@ i18n.add('hi', {
   "Five-track mixer": "पाँच-ट्रैक मिक्सर",
   "Translated captions": "अनुवादित कैप्शन",
   "Voice commands": "वॉइस कमांड",
-  "Your friends don't need to hear your fan, your keyboard or your empty room. Just you.": "आपके दोस्तों को आपका पंखा, कीबोर्ड या खाली कमरा सुनने की ज़रूरत नहीं। बस आप।",
+  "Your friends don't need to hear your fan, your keyboard or your empty room. Just you.": "आपके दोस्तों को आपका पंखा, कीबोर्ड या खाली कमरा सुनने की ज़रूरत नहीं। बस आपको सुनना काफ़ी है।",
   "Before and after": "पहले और बाद",
   "Hear the difference": "फ़र्क सुनें",
   "Drag the handle. On the left, a mic with hiss, fan hum and keyboard clicks. On the right, the same voice after Clarus.": "हैंडल खींचें। बाईं ओर सरसराहट, पंखे की गुनगुनाहट और कीबोर्ड क्लिक वाला माइक। दाईं ओर वही आवाज़ Clarus के बाद।",
