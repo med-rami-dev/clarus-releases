@@ -1,0 +1,169 @@
+/* Components from 21st.dev, ported from React + Tailwind to plain CSS and JavaScript
+   so the site stays a static page with no build step. All are MIT licensed; see
+   CREDITS.md for each one's author, page and licence notice.
+
+   - Background Paths      Kokonut UI      21st.dev/@kokonutd/components/background-paths
+   - Dot Pattern           Magic UI        21st.dev/@dillionverma/components/dot-pattern
+   - Animated Shiny Text   Magic UI        21st.dev/@dillionverma/components/animated-shiny-text
+   - Border Beam           Magic UI        21st.dev/@dillionverma/components/border-beam
+   - Marquee               Magic UI        21st.dev/@dillionverma/components/marquee
+   - Magic Card            Magic UI        21st.dev/@dillionverma/components/magic-card
+   - AI Voice Input        Kokonut UI      21st.dev/@kokonutd/components/ai-voice-input
+   - Particles             Magic UI        21st.dev/@dillionverma/components/particles
+   - Animated Beam         Magic UI        21st.dev/@dillionverma/components/animated-beam
+   - Number Ticker         Magic UI        21st.dev/@dillionverma/components/number-ticker
+   - Text Reveal           Magic UI        21st.dev/@dillionverma/components/text-reveal
+   - Shimmer Button        Magic UI        21st.dev/@dillionverma/components/shimmer-button
+   - Accordion             shadcn/ui       21st.dev/@shadcn/components/accordion
+   Colours are Clarus's own (orange accent on black). */
+
+/* ---- Background Paths (Kokonut UI) ---- */
+.bg-paths { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; color: var(--accent);
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 35%, #000 35%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 35%, #000 35%, transparent 80%); }
+.bg-paths canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---- Particles (Magic UI): faint drifting dots behind the whole page, on one canvas ---- */
+.particles { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.particles canvas { display: block; width: 100%; height: 100%; }
+@media print { .particles { display: none; } }
+
+/* ---- Dot Pattern (Magic UI) ---- */
+.dot-pattern { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(circle at center, #2b2e35 1px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%); }
+
+/* ---- Animated Shiny Text (Magic UI) ---- */
+.shiny-text { --shiny-width: 110px; color: rgba(181, 185, 194, .75);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95) 50%, transparent) 0 0 / var(--shiny-width) 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; }
+@media (prefers-reduced-motion: no-preference) {
+  .shiny-text { animation: shiny-text 8s infinite; }
+}
+@keyframes shiny-text {
+  0%, 90%, 100% { background-position: calc(-100% - var(--shiny-width)) 0; }
+  30%, 60% { background-position: calc(100% + var(--shiny-width)) 0; }
+}
+
+/* ---- Border Beam (Magic UI) ---- */
+.border-beam { --size: 140px; --duration: 9s; --delay: 0s; --beam-from: #f7782f; --beam-to: #ffd29e; --border-width: 1.5px;
+  position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit;
+  border: var(--border-width) solid transparent;
+  mask: linear-gradient(transparent, transparent) padding-box, linear-gradient(#000, #000) border-box;
+  -webkit-mask: linear-gradient(transparent, transparent) padding-box, linear-gradient(#000, #000) border-box;
+  mask-composite: intersect; -webkit-mask-composite: source-in; }
+.border-beam::after { content: ""; position: absolute; width: var(--size); aspect-ratio: 1;
+  background: linear-gradient(to left, var(--beam-from), var(--beam-to), transparent);
+  offset-path: rect(0 auto auto 0 round var(--size)); offset-anchor: 90% 50%; offset-distance: 0%; }
+@media (prefers-reduced-motion: no-preference) {
+  .border-beam::after { animation: border-beam var(--duration) linear var(--delay) infinite; }
+}
+@media (prefers-reduced-motion: reduce) { .border-beam { display: none; } }
+@keyframes border-beam { to { offset-distance: 100%; } }
+
+/* ---- Marquee (Magic UI) ---- */
+.marquee { --duration: 40s; --gap: 14px; display: flex; gap: var(--gap); overflow: hidden; padding: 6px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee-track { display: flex; flex-shrink: 0; justify-content: space-around; gap: var(--gap); }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee.ready .marquee-track { animation: marquee var(--duration) linear infinite; }
+  .marquee.reverse .marquee-track { animation-direction: reverse; }
+  /* pause-on-hover slows to a stop in js/components.js */
+}
+@keyframes marquee { to { transform: translateX(calc(-100% - var(--gap))); } }
+
+/* ---- Magic Card (Magic UI): a spotlight that follows the pointer and lights the border ---- */
+.magic-card { --mx: -400px; --my: -400px; --spot-size: 260px; --spot-color: rgba(247, 120, 47, .09);
+  --edge-from: #f7782f; --edge-to: #ffd29e; position: relative; isolation: isolate; }
+.magic-card::before { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none;
+  padding: 1px; opacity: 0; transition: opacity 300ms ease;
+  background: radial-gradient(var(--spot-size) circle at var(--mx) var(--my), var(--edge-from), var(--edge-to) 40%, transparent 100%);
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude; -webkit-mask-composite: xor; }
+.magic-card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  opacity: 0; transition: opacity 300ms ease;
+  background: radial-gradient(var(--spot-size) circle at var(--mx) var(--my), var(--spot-color), transparent 100%); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magic-card:hover::before, .magic-card:hover::after { opacity: 1; }
+}
+
+/* ---- AI Voice Input (Kokonut UI), here showing a Clarus voice command ---- */
+.voice-input { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 26px 20px 22px;
+  border-radius: 18px; border: 1px solid var(--line); background: var(--panel); text-align: center; }
+.voice-input .vi-button { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+  border: 1px solid var(--line-strong); background: var(--field); color: var(--soft); transition: background-color 250ms ease, border-color 250ms ease; }
+.voice-input .vi-button svg { width: 26px; height: 26px; }
+.voice-input .vi-stop { width: 22px; height: 22px; border-radius: 5px; background: var(--accent); display: none; }
+.voice-input.listening .vi-button { border-color: color-mix(in srgb, var(--accent) 60%, transparent); background: var(--accent-soft); }
+.voice-input.listening .vi-mic { display: none; }
+.voice-input.listening .vi-stop { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .voice-input.listening .vi-stop { animation: vi-spin 3s linear infinite; }
+}
+@keyframes vi-spin { to { transform: rotate(180deg); } }
+.voice-input .vi-time { font: 500 14px/1 ui-monospace, "Cascadia Mono", Consolas, monospace; color: var(--muted); font-variant-numeric: tabular-nums; transition: color 200ms ease; }
+.voice-input.listening .vi-time { color: var(--soft); }
+.voice-input .vi-bars { height: 26px; width: min(100%, 300px); display: flex; align-items: center; justify-content: center; gap: 2px; }
+.voice-input .vi-bars i { width: 3px; height: 4px; border-radius: 99px; background: var(--line-strong); transition: height 180ms ease, background-color 200ms ease; }
+.voice-input.listening .vi-bars i { background: var(--accent); }
+.voice-input .vi-said { min-height: 1.5em; font: 600 22px/1.2 var(--display); letter-spacing: .01em; color: var(--text); }
+.voice-input .vi-said b { color: var(--accent); font-weight: 600; }
+.voice-input .vi-state { font-size: 14px; color: var(--muted); min-height: 1.4em; }
+.voice-input .vi-state.done { color: var(--good); }
+
+/* ---- Accordion (shadcn/ui) ---- */
+.accordion { border-radius: 18px; border: 1px solid var(--line); background: var(--panel); padding: 4px 24px; }
+.accordion-item { border-bottom: 1px solid var(--line); }
+.accordion-item:last-child { border-bottom: 0; }
+.accordion-item h3 { margin: 0; font: inherit; }
+.accordion-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0;
+  border: 0; background: none; color: var(--text); font: 600 17px/1.35 Barlow, sans-serif; text-align: left; cursor: pointer; }
+.accordion-trigger svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform 200ms var(--ease-out); }
+.accordion-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .accordion-trigger:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); } }
+.accordion-content { display: grid; grid-template-rows: 1fr; }
+.js .accordion-content { grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--ease-out); }
+.js .accordion-item.open .accordion-content { grid-template-rows: 1fr; }
+.accordion-content > div { overflow: hidden; }
+.accordion-content p { margin: 0; padding: 0 0 20px; color: var(--muted); }
+.accordion-content p b { color: var(--soft); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .js .accordion-content { transition: none; } }
+
+/* ---- Animated Beam (Magic UI): your mic, through Clarus, to every app. Lines are drawn on a canvas in js/components.js ---- */
+.beam-flow { position: relative; display: grid; grid-template-columns: auto auto auto; justify-content: space-between; align-items: center; gap: 28px; padding: 26px; }
+.beam-flow canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.beam-node { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-strong); background: var(--field); color: var(--soft); }
+.beam-node svg { width: 24px; height: 24px; }
+.beam-node.clarus { width: 68px; height: 68px; border-radius: 20px; border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 0 40px -8px color-mix(in srgb, var(--accent) 60%, transparent); }
+.beam-node.clarus img { border-radius: 11px; }
+.vm .beam-flow .apps { position: static; flex-flow: column nowrap; align-items: stretch; padding: 0; }
+.vm .beam-flow .apps span { z-index: 1; position: relative; white-space: nowrap; }
+@media (max-width: 480px) { .beam-flow { gap: 18px; padding: 20px; } }
+
+/* ---- Number Ticker (Magic UI) ---- */
+.stats { list-style: none; margin: 0 0 64px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 40px; }
+.stats li { color: var(--muted); font-size: 15.5px; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.stats b { display: block; margin-bottom: 8px; color: var(--text); font: 600 64px/1 var(--display); font-variant-numeric: tabular-nums; }
+@media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; gap: 28px 24px; } .stats b { font-size: 52px; } }
+
+/* ---- Text Reveal (Magic UI): words light up as you scroll; js/components.js sets each word's opacity ---- */
+.say { padding: 120px 0 40px; }
+.text-reveal { margin: 0 auto; max-width: 19em; text-align: center; text-wrap: balance; font: 600 clamp(34px, 5vw, 60px)/1.1 var(--display); color: var(--text); }
+@media print { .text-reveal span { opacity: 1 !important; } }
+
+/* ---- Shimmer Button (Magic UI): a light travels round the edge ---- */
+.btn.shimmer { position: relative; isolation: isolate; overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn.shimmer::before { content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; translate: -50% -50%;
+    background: conic-gradient(from 0deg, transparent 0 78%, #fff 92%, transparent 100%); animation: shimmer-spin 4.5s linear infinite; }
+  .btn.shimmer::after { content: ""; position: absolute; z-index: -1; inset: 1.5px; border-radius: 11.5px; background: var(--accent); transition: background-color 150ms ease; }
+}
+@media (hover: hover) and (pointer: fine) { .btn.shimmer:hover::after { background: var(--accent-hover); } }
+@keyframes shimmer-spin { to { transform: rotate(360deg); } }
+
+/* Sections off screen (js/components.js): their animations wait until they are back in view */
+.resting *, .resting *::before, .resting *::after { animation-play-state: paused !important; }

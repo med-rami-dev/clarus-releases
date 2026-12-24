@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarus credits and licences</title>
+<meta name="description" content="The projects and people whose work is part of Clarus, with their licences.">
+<link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#000000">
+<style>
+@font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Barlow; font-weight: 600; font-display: swap; src: url(fonts/barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+:root { color-scheme: dark; --bg:#000; --panel:#0d0e10; --text:#f2f3f5; --muted:#a2a7b0; --line:#23252a; --accent:#f7782f; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 Barlow, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body::before { content:""; position:fixed; inset:-200px 0 auto; height:520px; z-index:-1; pointer-events:none; background: radial-gradient(520px 260px at 50% 40%, rgba(247,120,47,.16), transparent 70%); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.top { max-width: 760px; margin: 0 auto; padding: 24px 24px 0; display:flex; align-items:center; justify-content:space-between; }
+.top a { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font:600 22px/1 "Barlow Condensed", Barlow, sans-serif; }
+.top a img { width:28px; height:28px; border-radius:8px; }
+.top a.back { font:400 15px/1 Barlow, sans-serif; color: var(--muted); }
+main { max-width: 760px; margin: 32px auto 64px; padding: 40px 40px 32px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; }
+@media (max-width: 640px) { main { margin: 20px 12px 40px; padding: 28px 22px; } }
+.app { color: var(--accent); font: 600 15px/1 "Barlow Condensed", Barlow, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+h1 { font: 600 44px/1 "Barlow Condensed", Barlow, sans-serif; text-transform: uppercase; margin: 12px 0 8px; }
+h2 { font: 600 24px/1.1 "Barlow Condensed", Barlow, sans-serif; text-transform: uppercase; letter-spacing:.01em; margin: 34px 0 8px; }
+p, li { color: var(--muted); }
+a { color: var(--accent); }
+ul { padding-left: 20px; margin: 8px 0; }
+li { margin: 6px 0; }
+nav { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; }
+nav a { text-decoration: none; margin-right: 18px; }
+.list { list-style: none; padding: 0; margin: 12px 0 0; border: 1px solid var(--line); border-radius: 12px; }
+.list li { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin: 0; padding: 11px 16px; }
+.list li + li { border-top: 1px solid var(--line); }
+.list a { text-decoration: none; font-weight: 600; }
+.list a:hover { text-decoration: underline; }
+.list small { display: block; font-size: 14.5px; line-height: 1.5; }
+.list small a { font-weight: 400; text-decoration: underline; }
+.lic { flex: none; max-width: 45%; text-align: right; color: var(--text); font-size: 15px; }
+details { margin-top: 14px; font-size: 14.5px; }
+summary { cursor: pointer; color: var(--muted); }
+summary:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html"><img src="img/icon.png" alt="">Clarus</a><a class="back" href="index.html">Back to the Clarus site</a></div>
+<main>
+<div class="app">Clarus</div>
+<h1>Credits</h1>
+<p>Clarus is made by <a href="https://github.com/med-rami-dev">Mohamed Rami</a> and is open source under the AGPL-3.0 licence. It is built with the work of these people and projects.</p>
+<h2>Noise removal</h2>
+<ul class="list">
+<li><div><a href="https://github.com/xiph/rnnoise">RNNoise</a></div><div class="lic">BSD</div></li>
+<li><div><a href="https://github.com/Rikorose/DeepFilterNet">DeepFilterNet</a> <span>by Hendrik Schröter</span></div><div class="lic">MIT or Apache-2.0</div></li>
+</ul>
+<h2>Live AI</h2>
+<ul class="list">
+<li><div><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a> <span>with OpenAI Whisper models</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://github.com/snakers4/silero-vad">Silero VAD</a></div><div class="lic">MIT</div></li>
+<li><div><a href="https://huggingface.co/facebook/m2m100_418M">M2M100</a> <span>by Meta</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://github.com/OpenNMT/CTranslate2">CTranslate2</a></div><div class="lic">MIT</div></li>
+<li><div><a href="https://huggingface.co/google/translategemma-4b-it">TranslateGemma</a> <span>by Google</span><small>Provided under and subject to the Gemma Terms of Use and the <a href="https://ai.google.dev/gemma/prohibited_use_policy">Prohibited Use Policy</a>.</small></div><div class="lic"><a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a></div></li>
+<li><div><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></div><div class="lic">MIT</div></li>
+<li><div><a href="https://alphacephei.com/vosk/">Vosk</a></div><div class="lic">Apache-2.0</div></li>
+<li><div><a href="https://github.com/dscripka/openWakeWord">openWakeWord</a><small>Its speech embedding model is from Google, Apache-2.0. The “Clarus” word model is Clarus's own.</small></div><div class="lic">Apache-2.0</div></li>
+</ul>
+<h2>AI voices</h2>
+<ul class="list">
+<li><div><a href="https://github.com/w-okada/voice-changer">rvc-native</a> <span>by w-okada</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI">RVC</a></div><div class="lic">MIT</div></li>
+<li><div><a href="https://github.com/auspicious3000/contentvec">ContentVec</a></div><div class="lic">MIT</div></li>
+<li><div><a href="https://github.com/Dream-High/RMVPE">RMVPE</a></div><div class="lic">Apache-2.0</div></li>
+</ul>
+<h2>Virtual mic</h2>
+<ul class="list">
+<li><div><a href="https://vb-audio.com/Cable/">VB-CABLE</a> <span>by VB-Audio</span><small>Virtual mic powered by VB-CABLE, a donationware by VB-Audio. All participations are welcome: <a href="https://www.vb-cable.com">www.vb-cable.com</a></small></div><div class="lic">Donationware</div></li>
+</ul>
+<h2>Clarus Mic for Android</h2>
+<ul class="list">
+<li><div><a href="https://github.com/zxing/zxing">ZXing</a> <span>reads the QR code</span></div><div class="lic">Apache-2.0</div></li>
+<li><div><a href="https://github.com/JetBrains/kotlin">Kotlin standard library</a></div><div class="lic">Apache-2.0</div></li>
+</ul>
+<h2>Icons and typeface</h2>
+<ul class="list">
+<li><div><a href="https://www.flaticon.com/uicons">Uicons by Flaticon</a></div><div class="lic">Flaticon License</div></li>
+<li><div><a href="https://github.com/jpt/barlow">Barlow</a></div><div class="lic"><a href="fonts/OFL-Barlow.txt">SIL Open Font License</a></div></li>
+</ul>
+<h2>This website</h2>
+<p>Components from <a href="https://21st.dev">21st.dev</a>, rebuilt in plain CSS and JavaScript.</p>
+<ul class="list">
+<li><div><a href="https://21st.dev/@kokonutd/components/background-paths">Background Paths</a> <span>Kokonut UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@kokonutd/components/ai-voice-input">AI Voice Input</a> <span>Kokonut UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/dot-pattern">Dot Pattern</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/animated-shiny-text">Animated Shiny Text</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/border-beam">Border Beam</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/marquee">Marquee</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/magic-card">Magic Card</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/particles">Particles</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/animated-beam">Animated Beam</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/number-ticker">Number Ticker</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/text-reveal">Text Reveal</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@dillionverma/components/shimmer-button">Shimmer Button</a> <span>Magic UI</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev/@shadcn/components/accordion">Accordion</a> <span>shadcn/ui</span></div><div class="lic">MIT</div></li>
+<li><div><a href="https://21st.dev">Stacking Cards</a> <span>by Khoa Phan</span></div><div class="lic">Shared on 21st.dev</div></li>
+<li><div><a href="https://21st.dev">Phone Mockups</a></div><div class="lic">Shared on 21st.dev</div></li>
+<li><div><a href="https://simpleicons.org">Simple Icons</a> <span>the app logo paths</span></div><div class="lic">CC0-1.0</div></li>
+</ul>
+<details>
+<summary>MIT licence text for the website components</summary>
+<p>Copyright (c) Magic UI; Copyright (c) Kokonut UI; Copyright (c) shadcn</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+</details>
+<h2>Trademarks</h2>
+<p>Windows and Microsoft Teams are trademarks of Microsoft. Android, Google Play and Google Meet are trademarks of Google LLC. Discord and the Discord logo are trademarks of Discord Inc. Zoom is a trademark of Zoom Video Communications, Inc. OBS, Valorant, Counter-Strike 2 and Fortnite are trademarks of their owners. The logos belong to the same owners and only show which apps Clarus works with. Clarus is not affiliated with or endorsed by any of them.</p>
+<nav><a href="privacy.html">Privacy policy</a> <a href="terms.html">Terms of service</a></nav>
+</main>
+</body>
+</html>
