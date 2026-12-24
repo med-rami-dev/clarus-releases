@@ -16,3 +16,15 @@ html.tr-wait body { visibility: hidden; }
 [dir="rtl"] * { letter-spacing: 0 !important; }
 /* letters with parts well below the line need room before the text that follows */
 :is([lang="ar"], [lang="fa"], [lang="hi"]) h1 { line-height: 1.15; margin-bottom: 0.3em; }
+@font-face { font-family: "Rubik"; font-weight: 400; font-display: swap; src: url("../fonts/rubik-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 400; font-display: swap; src: url("../fonts/rubik-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Rubik"; font-weight: 400; font-display: swap; src: url("../fonts/rubik-arabic-400-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Rubik"; font-weight: 500; font-display: swap; src: url("../fonts/rubik-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 500; font-display: swap; src: url("../fonts/rubik-latin-ext-500-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Rubik"; font-weight: 500; font-display: swap; src: url("../fonts/rubik-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Rubik"; font-weight: 600; font-display: swap; src: url("../fonts/rubik-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Rubik"; font-weight: 600; font-display: swap; src: url("../fonts/rubik-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Rubik"; font-weight: 600; font-display: swap; src: url("../fonts/rubik-arabic-600-normal.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFF; }
+/* Arabic and Persian are set in Rubik */
+:is([lang="ar"], [lang="fa"]) body, :is([lang="ar"], [lang="fa"]) body * { font-family: Rubik, "Segoe UI", system-ui, sans-serif !important; }
+:is([lang="ar"], [lang="fa"]) body :is(.brand, .top a:first-child) { font-family: "Barlow Condensed", Barlow, sans-serif !important; }   /* the logo stays the same */
