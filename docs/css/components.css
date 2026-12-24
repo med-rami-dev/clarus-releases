@@ -121,7 +121,7 @@
 .accordion-item:last-child { border-bottom: 0; }
 .accordion-item h3 { margin: 0; font: inherit; }
 .accordion-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0;
-  border: 0; background: none; color: var(--text); font: 600 17px/1.35 Barlow, sans-serif; text-align: left; cursor: pointer; }
+  border: 0; background: none; color: var(--text); font: 600 17px/1.35 Barlow, sans-serif; text-align: start; cursor: pointer; }
 .accordion-trigger svg { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform 200ms var(--ease-out); }
 .accordion-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
 @media (hover: hover) and (pointer: fine) { .accordion-trigger:hover span { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); } }

@@ -1,0 +1,18 @@
+/* The language menu, and right to left pages (Arabic, Persian) */
+html.tr-wait body { visibility: hidden; }
+.lang-pick { position: relative; flex: none; display: inline-flex; align-items: center; color: #f2f3f5; border-radius: 10px; }
+.lang-pick svg { position: absolute; inset-inline-start: 9px; width: 18px; height: 18px; pointer-events: none; }
+.lang-pick select { appearance: none; -webkit-appearance: none; max-width: 170px; height: 38px; padding-block: 0; padding-inline: 34px 32px; border: 1px solid #5a5e68; border-radius: 10px; background: #131417; color: inherit; font: 400 15px/1 Barlow, "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+.lang-pick::after { content: ""; position: absolute; inset-inline-end: 11px; top: 50%; width: 7px; height: 7px; margin-top: -6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); pointer-events: none; }
+.lang-pick select:focus-visible { outline: 2px solid #f7782f; outline-offset: 2px; }
+.lang-pick option { background: #131417; color: #f2f3f5; }
+@media (hover: hover) and (pointer: fine) { .lang-pick:hover select { border-color: #f7782f; } }
+@media (max-width: 760px) { header.top .lang-pick { margin-inline-start: auto; } }
+@media (max-width: 480px) { header.top .lang-pick select { width: 54px; padding-inline: 54px 0; } }   /* phones: only the globe and the arrow */
+.translated-note { padding: 12px 14px; border: 1px solid #23252a; border-radius: 12px; font-size: 15px; }
+/* the graphs, the before and after wave, pictures of the app and moving strips stay left to right */
+[dir="rtl"] :is(.ba, .scope canvas, .marquee, .pc-stage, .pc-controls, .scene, .titlebar, .beam-flow, .vi-bars, .stack-img) { direction: ltr; }
+[dir="rtl"] .ba-tag, [dir="rtl"] .ba-notes, [dir="rtl"] .marquee li, [dir="rtl"] .live-chip { unicode-bidi: plaintext; }
+[dir="rtl"] * { letter-spacing: 0 !important; }
+/* letters with parts well below the line need room before the text that follows */
+:is([lang="ar"], [lang="fa"], [lang="hi"]) h1 { line-height: 1.15; margin-bottom: 0.3em; }

@@ -298,9 +298,24 @@
   });
 
   // ---- Text Reveal (Magic UI): each word lights up as the sentence rises through the window ----
-  if (!still) document.querySelectorAll(".text-reveal").forEach((p) => {
-    const words = p.textContent.trim().split(/\s+/).map((word) => Object.assign(document.createElement("span"), { textContent: word }));
-    p.replaceChildren(...words.flatMap((s, i) => (i ? [" ", s] : [s])));
+  if (still) document.querySelectorAll(".text-reveal").forEach((p) => {   // no motion: only the translation
+    const english = p.textContent.trim();
+    const show = () => { p.textContent = window.tr ? tr(english) : english; };
+    show();
+    addEventListener("langchange", show);
+  });
+  else document.querySelectorAll(".text-reveal").forEach((p) => {
+    const english = p.textContent.trim();
+    let words = [];
+    const split = () => {   // Chinese and Japanese have no spaces between words: the browser finds them
+      const text = window.tr ? tr(english) : english;
+      const parts = /^(zh|ja)/.test(document.documentElement.lang) && Intl.Segmenter
+        ? [...new Intl.Segmenter(document.documentElement.lang, { granularity: "word" }).segment(text)].map((x) => x.segment)
+        : text.split(/(\s+)/);
+      p.replaceChildren(...parts.map((x) => (x.trim() ? Object.assign(document.createElement("span"), { textContent: x }) : x)));
+      words = [...p.children];
+    };
+    split();
     let queued = false;
     const paint = () => {
       queued = false;
@@ -311,6 +326,7 @@
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
+    addEventListener("langchange", () => { split(); paint(); });
     paint();
   });
 
