@@ -12,10 +12,10 @@
 <link rel="canonical" href="https://clarusmic.com/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
-<link rel="stylesheet" href="css/languages.css?v=3">
-<script src="js/i18n.js?v=3"></script>
-<script src="js/language-pick.js?v=3" defer></script>
-<link rel="stylesheet" href="css/components.css?v=3">
+<link rel="stylesheet" href="css/languages.css?v=4">
+<script src="js/i18n.js?v=4"></script>
+<script src="js/language-pick.js?v=4" defer></script>
+<link rel="stylesheet" href="css/components.css?v=4">
 <style>
 @font-face { font-family: Barlow; font-weight: 400; font-display: swap; src: url(fonts/barlow-latin-400-normal.woff2) format("woff2"); }
 @font-face { font-family: Barlow; font-weight: 500; font-display: swap; src: url(fonts/barlow-latin-500-normal.woff2) format("woff2"); }
@@ -691,9 +691,9 @@ footer .cable { color: var(--soft); }
       <div class="bento" style="margin-top:16px">
         <article class="tile magic-card w3" data-reveal>
           <div class="txt">
-            <span class="tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 5.6L20 10l-5.8 2.1L12 18l-2.2-5.9L4 10l5.8-2.4z"/></svg>Standard or AI</span>
+            <span class="tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 5.6L20 10l-5.8 2.1L12 18l-2.2-5.9L4 10l5.8-2.4z"/></svg>Light or AI</span>
             <h3>Denoiser</h3>
-            <p>Takes away hiss, static and electrical buzz. <b>Standard</b> is light on your PC with a short delay. <b>High quality</b> takes steady noise out first, then an AI model also removes keyboard clicks and fan noise.</p>
+            <p>Takes away hiss, static and electrical buzz. <b>Light</b> is easy on your PC with a short delay. <b>Strong</b> takes steady noise out first, then an AI model also removes keyboard clicks and fan noise.</p>
           </div>
           <div class="pic"><img src="img/card-denoiser.webp" width="996" height="528" alt="The Denoiser card in Clarus" loading="lazy" decoding="async"></div>
         </article>
@@ -708,7 +708,7 @@ footer .cable { color: var(--soft); }
         <article class="tile magic-card" data-reveal>
           <div class="txt">
             <h3>Your tone</h3>
-            <p>An equalizer with faders that say how you will sound, and a voice color pad for warmer, brighter or clearer. One live graph shows your voice and what both do to it, and they never boost the same sound twice.</p>
+            <p>An equalizer with points you drag on a graph, which tells you how you will sound, and a voice color pad for warmer, brighter or clearer. One live graph shows your voice and what both do to it, and they never boost the same sound twice.</p>
           </div>
           <div class="pic fade"><img src="img/card-your-tone.webp" width="1212" height="1246" alt="Equalizer" loading="lazy" decoding="async"></div>
         </article>
@@ -775,7 +775,7 @@ footer .cable { color: var(--soft); }
             <div class="pane" id="p-ai" role="tabpanel" aria-labelledby="t-ai" hidden><img src="img/app-live-ai.webp" width="2480" height="1600" alt="Live AI page: your PC's hardware and suggested models, Translated captions and Voice commands" loading="lazy" decoding="async"></div>
           </div>
         </div>
-        <p class="cap" id="tour-cap" aria-live="polite">Remove noise, shape your voice and change it. Each effect is one line; click it for its settings.</p>
+        <p class="cap" id="tour-cap" aria-live="polite">Pick a voice profile, shape your voice on the equalizer, and set each effect on its own card.</p>
       </div>
     </div>
   </section>
@@ -788,8 +788,8 @@ footer .cable { color: var(--soft); }
         <p class="section-lead">Your mic plus four tracks for programs, Game, Music, Chat and Other, like a mixer on your desk.</p>
         <ul class="ticks">
           <li><b>Volume and mute</b> for each program, without opening the Windows volume mixer.</li>
-          <li><b>Plays on</b> sends each track to its own output, like your headset or your speakers.</li>
-          <li><b>Others hear</b> adds a track to your mic, so friends on a call hear your music with your voice.</li>
+          <li><b>Your output</b> sets where each track plays, like your headset or your speakers.</li>
+          <li><b>To Clarus Mic</b> adds a track to your mic, so friends on a call hear your music with your voice.</li>
         </ul>
       </div>
       <div class="window" data-reveal style="--d:80ms">
@@ -872,7 +872,7 @@ footer .cable { color: var(--soft); }
       </div>
       <ul class="stats" data-reveal>
         <li><b><span class="ticker" data-tr-slot>8</span> s</b>of talking, and Check my room has set Room echo for you</li>
-        <li><b><span class="ticker" data-tr-slot data-from="200">20</span> ms</b>is about all the delay High quality noise removal adds</li>
+        <li><b><span class="ticker" data-tr-slot data-from="200">20</span> ms</b>is about all the delay Strong noise removal adds</li>
         <li><b><span class="ticker" data-tr-slot>5</span></b>mixer tracks: your mic, Game, Music, Chat and Other</li>
         <li><b><span class="ticker" data-tr-slot data-from="100">0</span></b>words of yours sent to a server</li>
       </ul>
@@ -1114,8 +1114,8 @@ window.addEventListener("beforeprint", () => reveal.forEach(el => el.classList.a
 
 // Tour tabs, like the page switch in the app
 const captions = {
-  effects: "Remove noise, shape your voice and change it. Each effect is one line; click it for its settings.",
-  mixer: "Your mic plus four program tracks, each with its own volume, output and Others hear.",
+  effects: "Pick a voice profile, shape your voice on the equalizer, and set each effect on its own card.",
+  mixer: "Your mic plus four program tracks, each with its own volume, output and To Clarus Mic switch.",
   phone: "Scan the QR code with Clarus Mic, or plug the phone in by USB.",
   ai: "Clarus checks your PC and suggests captions and translation models that fit it."
 };
@@ -1177,7 +1177,7 @@ tabs.forEach((t, i) => {
   if (still) { t = 40; for (let k = 0; k < 30; k++) draw(); window.addEventListener("resize", draw); } else loop();
 })();
 </script>
-<script src="js/components.js?v=3"></script>
+<script src="js/components.js?v=4"></script>
 <script>
 (function () {
   var t = document.querySelector('.phone-split .ticks'); if (!t || !('IntersectionObserver' in window)) { if (t) t.classList.add('in'); return; }
