@@ -1052,12 +1052,12 @@ for (const a of document.querySelectorAll(".js-apk")) { if (SITE.apkUrl) a.href 
 // Only an app release counts: a vX.Y.Z tag with a setup .exe, not a draft or
 // pre-release. That way the ai-voices release (voice files, no installer) is never
 // shown as the app. The release marked Latest wins; if that isn't an app release,
-// the most recently published app release is used. The answer is kept for an hour
+// the most recently published app release is used. The answer is kept for 5 minutes
 // so visitors rarely use GitHub's request limit, and the last good answer is used
 // if GitHub can't be reached. With nothing known, the buttons open the Releases page.
 const RELEASES_PAGE = `https://github.com/${SITE.repo}/releases`;
-const CACHE_KEY = "clarus-latest-release";
-const CACHE_MS = 60 * 60 * 1000;
+const CACHE_KEY = "clarus-latest-release-2"; // a new name makes every browser forget its saved answer
+const CACHE_MS = 5 * 60 * 1000;
 for (const a of document.querySelectorAll(".js-win")) a.href = RELEASES_PAGE;
 
 function appRelease(r) {
