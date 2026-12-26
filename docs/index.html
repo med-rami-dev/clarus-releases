@@ -7,7 +7,9 @@
 <meta name="description" content="Clarus removes hiss, buzz and room echo from your microphone on Windows, shapes your voice, mixes your programs, captions and translates your teammates, and can use your phone as the mic.">
 <meta property="og:title" content="Clarus: clean up your mic on Windows">
 <meta property="og:description" content="Noise and room echo removal, voice effects, a five-track mixer, live translated captions and a phone mic, for Windows.">
-<meta property="og:image" content="img/app-voice-effects.webp">
+<meta property="og:image" content="https://clarusmic.com/img/app-voice-effects.webp">
+<meta property="og:url" content="https://clarusmic.com/">
+<link rel="canonical" href="https://clarusmic.com/">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="css/languages.css?v=3">
@@ -625,7 +627,7 @@ footer .cable { color: var(--soft); }
         <div class="window">
           <span class="border-beam" aria-hidden="true"></span>
           <div class="titlebar"><img src="img/icon.png" alt="">Clarus<span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
-          <img src="img/app-voice-effects.webp" width="2480" height="1600" alt="Clarus on its Voice effects page: the mic and the Clarus virtual mic with live level meters, a live spectrum of the raw and cleaned mic, the Denoiser at 85 percent, Your tone as a live graph with the Podcast equalizer and Warm voice color, and the Voice changer with AI voices">
+          <img src="img/app-voice-effects.webp" width="2480" height="1600" alt="Clarus voice effects page">
         </div>
         <div class="chip c1" style="--d:700ms" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.6L12 15l-1.8-4.4L5.5 9l4.7-1.4z"/></svg></i><div>Hiss and buzz removed<span>Denoiser, live</span></div></div>
         <div class="chip c2" style="--d:850ms" aria-hidden="true"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></i><div>Clarus Mic (CABLE Output)<span>Pick it in Discord, OBS or a game</span></div></div>
@@ -693,7 +695,7 @@ footer .cable { color: var(--soft); }
             <h3>Denoiser</h3>
             <p>Takes away hiss, static and electrical buzz. <b>Standard</b> is light on your PC with a short delay. <b>High quality</b> takes steady noise out first, then an AI model also removes keyboard clicks and fan noise.</p>
           </div>
-          <div class="pic"><img src="img/card-denoiser.webp" width="776" height="406" alt="The Denoiser card: on, Standard quality, intensity 85 percent" loading="lazy" decoding="async"></div>
+          <div class="pic"><img src="img/card-denoiser.webp" width="996" height="528" alt="The Denoiser card in Clarus" loading="lazy" decoding="async"></div>
         </article>
         <article class="tile magic-card w3" id="room" data-reveal style="--d:60ms">
           <div class="txt">
@@ -701,14 +703,14 @@ footer .cable { color: var(--soft); }
             <h3>Check my room</h3>
             <p>Bare walls make your voice sound far away. Press <b>Check my room</b> and talk for 8 seconds: Clarus measures your room's echo and sets Room echo for you, or leaves it off in a dry room. No AI model, nothing to download.</p>
           </div>
-          <div class="pic"><img src="img/card-room-check.webp" width="776" height="374" alt="The Room echo card after Check my room: Your room has a lot of echo. Room echo is set strong, 81 percent" loading="lazy" decoding="async"></div>
+          <div class="pic"><img src="img/card-room-check.webp" width="996" height="683" alt="The Room echo card after Check my room: Your room has a lot of echo. Room echo is set strong, 81 percent" loading="lazy" decoding="async"></div>
         </article>
         <article class="tile magic-card" data-reveal>
           <div class="txt">
             <h3>Your tone</h3>
             <p>An equalizer with faders that say how you will sound, and a voice color pad for warmer, brighter or clearer. One live graph shows your voice and what both do to it, and they never boost the same sound twice.</p>
           </div>
-          <div class="pic fade"><img src="img/card-your-tone.webp" width="780" height="1578" alt="Your tone: a live graph of the voice with one curve for the Podcast equalizer and Warm voice color together" loading="lazy" decoding="async"></div>
+          <div class="pic fade"><img src="img/card-your-tone.webp" width="1212" height="1246" alt="Equalizer" loading="lazy" decoding="async"></div>
         </article>
         <article class="tile magic-card" data-reveal style="--d:60ms">
           <div class="txt">
@@ -716,7 +718,7 @@ footer .cable { color: var(--soft); }
             <h3>Voice changer</h3>
             <p>Sound like an AI voice you add, in any language. Your words and melody stay yours, and it runs on your PC. Clarus comes with no voices: you add RVC voice files you have permission to use.</p>
           </div>
-          <div class="pic fade"><img src="img/card-voice-changer.webp" width="712" height="584" alt="Your voices in the Voice changer: three added AI voices and an Add voice button, with Key, Delay and Runs on settings" loading="lazy" decoding="async"></div>
+          <div class="pic fade"><img src="img/card-voice-changer.webp" width="996" height="1009" alt="Voice changer" loading="lazy" decoding="async"></div>
         </article>
         <div class="mini">
           <article class="tile magic-card" data-reveal style="--d:120ms">
@@ -767,9 +769,9 @@ footer .cable { color: var(--soft); }
         <div class="window">
           <div class="titlebar"><img src="img/icon.png" alt="">Clarus<span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
           <div class="panes">
-            <div class="pane" id="p-effects" role="tabpanel" aria-labelledby="t-effects"><img src="img/app-voice-effects.webp" width="2480" height="1600" alt="Voice effects page: Remove noise, Shape your voice and Change your voice" loading="lazy" decoding="async"></div>
-            <div class="pane" id="p-mixer" role="tabpanel" aria-labelledby="t-mixer" hidden><img src="img/app-mixer.webp" width="2480" height="1420" alt="Mixer page: Mic, Game, Music, Chat and Other tracks with programs, faders, mute, Plays on and Others hear" loading="lazy" decoding="async"></div>
-            <div class="pane" id="p-phone" role="tabpanel" aria-labelledby="t-phone" hidden><img src="img/app-phone-mic.webp" width="2480" height="1380" alt="Phone mic page: get the app, connect over Wi-Fi with a QR code and a four-digit code, or by USB cable" loading="lazy" decoding="async"></div>
+            <div class="pane" id="p-effects" role="tabpanel" aria-labelledby="t-effects"><img src="img/app-voice-effects.webp" width="2480" height="1600" alt="Clarus voice effects page" loading="lazy" decoding="async"></div>
+            <div class="pane" id="p-mixer" role="tabpanel" aria-labelledby="t-mixer" hidden><img src="img/app-mixer.webp" width="2480" height="1600" alt="The Clarus mixer with Valorant on Game, Spotify on Music, Discord on Chat and Chrome on Other" loading="lazy" decoding="async"></div>
+            <div class="pane" id="p-phone" role="tabpanel" aria-labelledby="t-phone" hidden><img src="img/app-phone-mic.webp" width="2480" height="1440" alt="Phone mic page: get the app, connect over Wi-Fi with a QR code and a four-digit code, or by USB cable" loading="lazy" decoding="async"></div>
             <div class="pane" id="p-ai" role="tabpanel" aria-labelledby="t-ai" hidden><img src="img/app-live-ai.webp" width="2480" height="1600" alt="Live AI page: your PC's hardware and suggested models, Translated captions and Voice commands" loading="lazy" decoding="async"></div>
           </div>
         </div>
@@ -792,7 +794,7 @@ footer .cable { color: var(--soft); }
       </div>
       <div class="window" data-reveal style="--d:80ms">
         <div class="titlebar"><img src="img/icon.png" alt="">Clarus<span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <img src="img/app-mixer.webp" width="2480" height="1420" alt="The Clarus mixer with Valorant on Game, Spotify on Music, Discord on Chat and Chrome on Other" loading="lazy" decoding="async">
+        <img src="img/app-mixer.webp" width="2480" height="1600" alt="The Clarus mixer with Valorant on Game, Spotify on Music, Discord on Chat and Chrome on Other" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -821,7 +823,7 @@ footer .cable { color: var(--soft); }
         <div class="scene" role="img" aria-label="Illustration: the Clarus caption box over a game, with three translated lines from French, Spanish and Arabic">
           <div class="hud" aria-hidden="true"><span>11</span><span>1:24</span><span>9</span></div>
           <div class="crosshair" aria-hidden="true"></div>
-          <img class="overlay" src="img/captions-overlay.webp" width="1520" height="416" alt="" loading="lazy" decoding="async">
+          <img class="overlay" src="img/captions-overlay.webp" width="1640" height="448" alt="" loading="lazy" decoding="async">
           <span class="label" aria-hidden="true">Illustration</span>
         </div>
       </div>
@@ -855,7 +857,7 @@ footer .cable { color: var(--soft); }
           </ul>
           <div class="window" style="margin-top:34px">
             <div class="titlebar"><img src="img/icon.png" alt="">Clarus<span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
-            <img src="img/app-phone-mic.webp" width="2480" height="1380" alt="The Phone mic page in Clarus with its QR code and four-digit code" loading="lazy" decoding="async">
+            <img src="img/app-phone-mic.webp" width="2480" height="1440" alt="The Phone mic page in Clarus with its QR code and four-digit code" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
